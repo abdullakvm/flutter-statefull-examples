@@ -1,6 +1,6 @@
-import 'package:architecture_ex/view/validation_example/app_data.dart';
 import 'package:architecture_ex/view/validation_example/loginscreen.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Registrationpage extends StatefulWidget {
   const Registrationpage({super.key});
@@ -26,15 +26,7 @@ class _RegistrationpageState extends State<Registrationpage> {
           ),
         ),
       ),
-      floatingActionButton: ElevatedButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => Loginscreen()),
-          );
-        },
-        child: Icon(Icons.next_plan_outlined),
-      ),
+
       body: Center(
         child: Form(
           key: formkeyone,
@@ -57,6 +49,8 @@ class _RegistrationpageState extends State<Registrationpage> {
               ),
               SizedBox(height: 20),
               TextFormField(
+                obscureText: true,
+                obscuringCharacter: "*",
                 controller: passcontroller,
                 decoration: InputDecoration(
                   hintText: "Password",
@@ -72,10 +66,18 @@ class _RegistrationpageState extends State<Registrationpage> {
                 },
               ),
               ElevatedButton(
-                onPressed: () {
-                  formkeyone.currentState!.validate();
-                  Tempvalue.email = emailcontroller.text;
-                  Tempvalue.password = passcontroller.text;
+                onPressed: () async {
+                  // add shared preference to store the data
+
+                  if (formkeyone.currentState!.validate()) {
+                    SharedPreferences pref =
+                        await SharedPreferences.getInstance();
+
+                    await pref.setString("email", emailcontroller.text);
+                    await pref.setString("password", passcontroller.text);
+
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => Loginscreen(),));
+                  }
                   setState(() {});
                 },
                 child: Text("SUBMIT"),

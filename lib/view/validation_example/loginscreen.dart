@@ -1,6 +1,7 @@
-import 'package:architecture_ex/view/statefullex/dicechange.dart';
 import 'package:architecture_ex/view/validation_example/app_data.dart';
+import 'package:architecture_ex/view/validation_example/homescreenfile.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Loginscreen extends StatefulWidget {
   const Loginscreen({super.key});
@@ -64,15 +65,53 @@ class _LoginscreenState extends State<Loginscreen> {
                 },
               ),
               ElevatedButton(
-                onPressed: () {
-                  formkeytwo.currentState!.validate();
-                  if (Tempvalue.email == emailcontrollerone.text &&
-                      Tempvalue.password == passcontrollerone.text) {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => DiceChange()),
-                    );
+                onPressed: () async {
+                  if (formkeytwo.currentState!.validate()) {
+                    SharedPreferences pref =
+                        await SharedPreferences.getInstance();
+
+                    Tempvalue.email = pref.getString("email");
+                    Tempvalue.password = pref.getString("password");
+
+                    if (Tempvalue.email == emailcontrollerone.text &&
+                        Tempvalue.password == passcontrollerone.text) {
+                      pref.setBool("loggedin", true);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("Login Successfull"),
+                          backgroundColor: Colors.blueAccent,
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Homescreenfile(),
+                        ),
+                        (route) => false,
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("Invalid Credentials"),
+                          backgroundColor: Colors.redAccent,
+                          margin: EdgeInsets.all(10),
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.circular(20),
+                          ),
+                          action: SnackBarAction(
+                            label: "Dismiss",
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).clearSnackBars();
+                            },
+                          ),
+                        ),
+                      );
+                    }
                   }
+                  setState(() {});
                 },
                 child: Text("Enter"),
               ),

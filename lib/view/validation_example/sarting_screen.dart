@@ -1,3 +1,4 @@
+import 'package:architecture_ex/view/validation_example/loginscreen.dart';
 import 'package:architecture_ex/view/validation_example/registrationpage.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +21,12 @@ class Startingscreen extends StatelessWidget {
               ),
             ),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                 Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => Loginscreen()),
+                );
+              },
               style: ButtonStyle(
                 backgroundColor: WidgetStatePropertyAll(Colors.greenAccent),
               ),
