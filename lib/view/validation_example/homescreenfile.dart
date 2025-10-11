@@ -1,4 +1,3 @@
-import 'package:architecture_ex/view/validation_example/loginscreen.dart';
 import 'package:architecture_ex/view/validation_example/sarting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
